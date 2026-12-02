@@ -67,7 +67,7 @@ export function Nav({ base = "" }: { base?: string }) {
           }`}
         >
           <a href={`${base}#top`} className="relative z-10 shrink-0" aria-label={`${site.name} home`}>
-            <Logo src={media.logo} compact={scrolled} />
+            <Logo src={media.logo} headerSrc={media.logoHeader} compact={scrolled} />
           </a>
 
           <nav aria-label="Primary" className="hidden lg:block">

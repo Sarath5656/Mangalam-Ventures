@@ -13,7 +13,7 @@ export default function AdminLoginPage() {
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(34,211,238,.12),transparent)]" />
       <div className="relative w-full max-w-md">
         <div className="mb-10 flex justify-center">
-          <Logo src={findAsset("brand", "logo")} />
+          <Logo variant="full" src={findAsset("brand", "logo")} />
         </div>
         <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 shadow-2xl backdrop-blur-xl">
           <p className="label text-cyan-300">Admin</p>

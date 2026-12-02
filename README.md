@@ -22,7 +22,6 @@ Without Supabase configured, **development mode** stores enquiries in `.data/enq
 | Services | 9 services from the flyer; 3D tilt cards, shared-element expand into a detail panel, "Enquire" pre-selects the form |
 | How we work | Pinned horizontal scroll with 3D card rotation (swipeable row on mobile) |
 | Certificate Verification | INDOS explainer, step-by-step guide, record-type tabs, **Verify Certificate – DG Shipping** button (new tab), clear official vs consultancy distinction |
-| Gallery | Filterable masonry, reveal animations, keyboard/swipe lightbox |
 | Enquiry | Validated form, honeypot + timing + rate-limit + optional Turnstile, loading/success/error states |
 | Contact / Footer | Contact cards, hours, map slot, socials, "Request a Consultation", legal links |
 
@@ -34,7 +33,6 @@ All motion respects `prefers-reduced-motion` (no smooth scroll, no pinning, stat
 
 - **Brand, contact, hours, socials, stats:** `src/content/site.ts`
 - **Services (titles, descriptions, inclusions):** `src/content/services.ts`
-- **Gallery items:** `src/content/gallery.ts`
 - **About copy:** `src/components/sections/About.tsx` (contains a visible *Placeholder* box for founder/experience details)
 
 Values flagged as placeholders (still to be confirmed): office address, business hours, years of experience, number of seafarers assisted, social links (Instagram / Facebook / LinkedIn are hidden until URLs are added), legal page review.
@@ -49,9 +47,8 @@ Put files in `public/assets/…` with these names (`.webp`, `.jpg`, `.jpeg`, `.p
 | Optional hero background photo | `public/assets/hero/hero.jpg` |
 | Optional About photo | `public/assets/hero/about.jpg` |
 | Service images | `public/assets/services/<slug>.jpg` — slugs: `e-learning-services`, `sid-services`, `cdc-renewal`, `coc-renewal`, `profile-updates`, `resume-builder`, `basic-fresher-dce`, `cas-2-services`, `indos-certificate-verification` |
-| Gallery | `public/assets/gallery/<file>.jpg` as listed in `src/content/gallery.ts` (e.g. `our-services-flyer.jpg`, `thank-you-clients.jpg`, `our-services-new.jpg`, `ganesh-chaturthi.jpg`, `screenshot-1.jpg`) |
 
-Set each gallery item's `width`/`height` to the real image size so aspect ratios are preserved. Images are optimised and lazy-loaded via `next/image`. Rebuild/redeploy after adding files.
+Images are optimised and lazy-loaded via `next/image`. Rebuild/redeploy after adding files.
 
 ## Backend setup
 

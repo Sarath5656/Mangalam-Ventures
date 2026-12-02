@@ -5,7 +5,6 @@ import { Services } from "@/components/sections/Services";
 import { Voyage } from "@/components/sections/Voyage";
 import { Process } from "@/components/sections/Process";
 import { Verification } from "@/components/sections/Verification";
-import { Gallery } from "@/components/sections/Gallery";
 import { Enquiry } from "@/components/sections/Enquiry";
 import { Contact } from "@/components/sections/Contact";
 
@@ -21,7 +20,6 @@ export default function Home() {
       <Services />
       <Process />
       <Verification />
-      <Gallery />
       <Enquiry />
       <Contact />
     </SiteShell>

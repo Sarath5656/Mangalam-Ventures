@@ -14,7 +14,7 @@ export function Footer({ base = "" }: { base?: string }) {
       <div className="container-x pt-20">
         <div className="grid gap-12 border-b border-white/10 pb-16 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo src={media.logo} />
+            <Logo variant="full" src={media.logo} />
             <p className="mt-6 max-w-sm leading-relaxed text-white/55">
               Genuine, end-to-end support for seafarers with DG Shipping related processes — {site.tagline.join(" · ").toLowerCase()}.
             </p>

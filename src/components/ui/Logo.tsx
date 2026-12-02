@@ -39,13 +39,42 @@ export function Emblem({ className = "h-11 w-11" }: { className?: string }) {
   );
 }
 
-type Props = { src?: string | null; compact?: boolean; className?: string; tone?: "light" | "dark" };
+type Props = {
+  /** Full stacked logo (transparent PNG) — /assets/brand/logo.png */
+  src?: string | null;
+  /** Horizontal lockup for the header — /assets/brand/logo-header.png */
+  headerSrc?: string | null;
+  variant?: "header" | "full";
+  compact?: boolean;
+  className?: string;
+  tone?: "light" | "dark";
+};
 
-export function Logo({ src, compact = false, className = "", tone = "light" }: Props) {
-  if (src) {
+/**
+ * The organisation's logo. Its artwork is dark navy, so on dark surfaces it sits
+ * on a white pill (header) or white card (full). Falls back to a vector mark.
+ */
+export function Logo({ src, headerSrc, variant = "header", compact = false, className = "", tone = "light" }: Props) {
+  if (variant === "header" && headerSrc) {
     return (
-      <span className={`inline-flex items-center ${className}`}>
-        <Image src={src} alt={`${site.name} logo`} width={220} height={120} className="h-11 w-auto object-contain" priority unoptimized={src.endsWith(".svg")} />
+      <span
+        className={`inline-flex items-center rounded-full bg-white shadow-[0_6px_24px_rgba(4,11,24,.25)] transition-all duration-500 ${compact ? "px-3 py-1.5" : "px-4 py-2"} ${className}`}
+      >
+        <Image
+          src={headerSrc}
+          alt={`${site.name} — ${site.descriptor}`}
+          width={355}
+          height={79}
+          priority
+          className={`w-auto transition-all duration-500 ${compact ? "h-7" : "h-8 sm:h-9"}`}
+        />
+      </span>
+    );
+  }
+  if (variant === "full" && src) {
+    return (
+      <span className={`inline-flex rounded-2xl bg-white p-4 ${className}`}>
+        <Image src={src} alt={`${site.name} — ${site.descriptor}`} width={311} height={194} className="h-auto w-[200px]" />
       </span>
     );
   }

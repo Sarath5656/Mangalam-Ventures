@@ -10,7 +10,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative z-10 bg-white text-navy-900">
       <div className="container-x py-24 md:py-36">
-        <SectionLabel no="06">Contact</SectionLabel>
+        <SectionLabel no="05">Contact</SectionLabel>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
           <h2 id="contact-title" data-reveal className="h-section max-w-[13ch]">
             Let&apos;s chart your <span className="serif-accent text-ocean-600">next step.</span>

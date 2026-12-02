@@ -38,7 +38,7 @@ export default async function AdminPage({ searchParams }: { searchParams: SP }) 
     <div className="min-h-svh bg-[#f4f7fb] text-navy-900">
       <header className="sticky top-0 z-10 border-b border-navy-900/10 bg-navy-950 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Logo compact src={findAsset("brand", "logo")} />
+          <Logo compact headerSrc={findAsset("brand", "logo-header")} />
           <div className="flex items-center gap-3 text-sm">
             <span className="hidden text-white/60 sm:inline">Signed in as {session.u}</span>
             <Link href="/" className="rounded-full px-3 py-1.5 text-white/80 hover:text-white">View site</Link>

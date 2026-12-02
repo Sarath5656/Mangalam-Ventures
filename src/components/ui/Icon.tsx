@@ -3,7 +3,7 @@ import type { ServiceIcon } from "@/content/services";
 type Name =
   | ServiceIcon
   | "arrow" | "arrowUpRight" | "close" | "plus" | "check" | "shield" | "mail" | "phone" | "pin" | "clock"
-  | "whatsapp" | "instagram" | "facebook" | "linkedin" | "external" | "chevronLeft" | "chevronRight" | "info" | "compass" | "users" | "doc";
+  | "whatsapp" | "instagram" | "facebook" | "linkedin" | "external" | "chevronLeft" | "chevronRight" | "info" | "compass" | "users" | "doc" | "image";
 
 const paths: Record<Name, React.ReactNode> = {
   elearning: <><rect x="3" y="5" width="18" height="11" rx="1.5" /><path d="M1.5 19h21M9 9.5l3-1.5 3 1.5-3 1.5z M10.2 10.4v1.6c1.1.7 2.5.7 3.6 0v-1.6" /></>,
@@ -35,6 +35,7 @@ const paths: Record<Name, React.ReactNode> = {
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.2" /></>,
   compass: <><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>,
   users: <><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19c.8-3 2.9-4.6 5.5-4.6s4.7 1.6 5.5 4.6M15.5 5.8a3 3 0 010 5.4M17.5 14.6c1.5.6 2.6 2 3 4.4" /></>,
+  image: <><rect x="3" y="4.5" width="18" height="15" rx="2" /><circle cx="8.5" cy="9.5" r="1.6" /><path d="M21 16l-5-5-8 8" /></>,
   doc: <><path d="M6 2.8h8.5l3.5 3.5V21H6z" /><path d="M9 11h6M9 14h6M9 17h3" /></>,
 };
 

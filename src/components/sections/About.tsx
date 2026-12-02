@@ -44,7 +44,7 @@ export function About() {
                 {media.about ? (
                   <Image src={media.about} alt={`${site.name} — maritime support`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
                 ) : (
-                  <AboutArt />
+                  <AboutArt logo={media.logo} />
                 )}
               </div>
               <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/15 bg-navy-950/60 p-5 text-white backdrop-blur-md">
@@ -136,7 +136,7 @@ export function About() {
   );
 }
 
-function AboutArt() {
+function AboutArt({ logo }: { logo: string | null }) {
   return (
     <div className="absolute inset-0 grid place-items-center overflow-hidden bg-[radial-gradient(120%_80%_at_50%_110%,#1665c4_0%,#07142b_60%)]">
       <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
@@ -144,7 +144,13 @@ function AboutArt() {
           <path key={i} d={`M0 ${260 + i * 18} Q 100 ${240 + i * 18} 200 ${260 + i * 18} T 400 ${260 + i * 18}`} fill="none" stroke="#67e8f9" strokeOpacity={0.15 + i * 0.04} />
         ))}
       </svg>
-      <Emblem className="relative h-48 w-48 text-white drop-shadow-[0_20px_60px_rgba(34,211,238,.35)]" />
+      {logo ? (
+        <div className="relative -mt-16 rounded-3xl bg-white p-6 shadow-[0_30px_80px_rgba(34,211,238,.25)]">
+          <Image src={logo} alt="" width={311} height={194} className="h-auto w-[220px] sm:w-[260px]" />
+        </div>
+      ) : (
+        <Emblem className="relative h-48 w-48 text-white drop-shadow-[0_20px_60px_rgba(34,211,238,.35)]" />
+      )}
     </div>
   );
 }

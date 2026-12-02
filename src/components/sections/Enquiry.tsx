@@ -141,7 +141,7 @@ export function Enquiry() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_0%_100%,rgba(22,101,196,.35),transparent),radial-gradient(30%_30%_at_100%_0%,rgba(34,211,238,.10),transparent)]" />
       <div className="container-x relative grid gap-14 py-24 md:py-36 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionLabel no="05" tone="light">Enquiry</SectionLabel>
+          <SectionLabel no="04" tone="light">Enquiry</SectionLabel>
           <h2 id="enquiry-title" data-reveal className="h-section mt-6">
             Tell us what <span className="serif-accent text-cyan-200">you need.</span>
           </h2>
