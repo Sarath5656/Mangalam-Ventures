@@ -75,9 +75,10 @@ export function Footer({ base = "" }: { base?: string }) {
         <div className="flex flex-col gap-4 border-t border-white/10 py-8 text-sm text-white/45 md:flex-row md:items-center md:justify-between">
           <p>© {year} {site.name}. All rights reserved.</p>
           <p className="max-w-xl text-xs md:text-center">Independent marine consultancy — not affiliated with DG Shipping or any government body.</p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><a href="/privacy" className="hover:text-white">Privacy Policy</a></li>
             <li><a href="/terms" className="hover:text-white">Terms &amp; Conditions</a></li>
+            <li><a href="/admin/login" rel="nofollow" className="inline-flex items-center gap-1.5 hover:text-white"><Icon name="shield" className="h-3.5 w-3.5" />Admin login</a></li>
           </ul>
         </div>
       </div>
