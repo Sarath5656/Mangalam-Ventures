@@ -23,7 +23,7 @@ Without Supabase configured, **development mode** stores enquiries in `.data/enq
 | How we work | Pinned horizontal scroll with 3D card rotation (swipeable row on mobile) |
 | Certificate Verification | INDOS explainer, step-by-step guide, record-type tabs, **Verify Certificate – DG Shipping** button (new tab), clear official vs consultancy distinction |
 | Enquiry | Validated form, honeypot + timing + rate-limit + optional Turnstile, loading/success/error states |
-| Contact / Footer | Contact cards, hours, map slot, socials, "Request a Consultation", legal links |
+| Contact / Footer | Phone/WhatsApp & email cards (address, hours and map appear once added), "Request a Consultation", legal links |
 
 Extra pages: `/services/<slug>` (SEO page per service), `/privacy`, `/terms`, `/admin`, `sitemap.xml`, `robots.txt`.
 
@@ -33,9 +33,9 @@ All motion respects `prefers-reduced-motion` (no smooth scroll, no pinning, stat
 
 - **Brand, contact, hours, socials, stats:** `src/content/site.ts`
 - **Services (titles, descriptions, inclusions):** `src/content/services.ts`
-- **About copy:** `src/components/sections/About.tsx` (contains a visible *Placeholder* box for founder/experience details)
+- **About copy:** `src/components/sections/About.tsx`
 
-Values flagged as placeholders (still to be confirmed): office address, business hours, years of experience, number of seafarers assisted, social links (Instagram / Facebook / LinkedIn are hidden until URLs are added), legal page review.
+Not yet shown (add when confirmed): office address and business hours (`site.contact.address` / `hours` — the cards appear automatically), extra stats such as years of experience or seafarers assisted, Google Map (`NEXT_PUBLIC_MAP_EMBED_URL`), and Instagram / Facebook / LinkedIn links (hidden until URLs are added).
 
 ## Images & logo (drop-in asset system)
 

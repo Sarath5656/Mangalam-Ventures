@@ -66,14 +66,9 @@ export function About() {
                 From CDC and COC renewals to SID applications, CAS 2.0 registration, e-learning modules, DG profile updates
                 and INDOS record checks, we explain what is required, prepare it carefully and stay with you until it is done.
               </p>
-              <p className="rounded-2xl border border-dashed border-navy-900/25 bg-white/60 p-4 text-base text-navy-900/55">
-                <span className="label mb-1 block text-ocean-600">Placeholder</span>
-                Add a short paragraph about the founder/team, years of professional experience and office location here
-                (edit <code className="text-sm">src/components/sections/About.tsx</code>).
-              </p>
             </div>
 
-            <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 md:grid-cols-4">
+            <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10">
               {site.stats.map((s, i) => (
                 <div key={s.label} data-reveal data-reveal-delay={String(i * 0.08)} className="bg-sand p-6">
                   <dd className="font-display text-5xl font-semibold tracking-tight text-navy-900">

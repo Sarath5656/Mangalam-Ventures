@@ -55,7 +55,9 @@ export function Footer({ base = "" }: { base?: string }) {
               <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white"><Icon name="whatsapp" className="h-4 w-4 text-cyan-300" />{site.contact.whatsappDisplay}</a></li>
               <li><a href={`tel:${site.contact.phoneTel}`} className="flex items-center gap-3 hover:text-white"><Icon name="phone" className="h-4 w-4 text-cyan-300" />{site.contact.phoneDisplay}</a></li>
               <li><a href={`mailto:${site.contact.email}`} className="flex items-center gap-3 break-all hover:text-white"><Icon name="mail" className="h-4 w-4 shrink-0 text-cyan-300" />{site.contact.email}</a></li>
-              <li className="flex items-start gap-3"><Icon name="pin" className="mt-1 h-4 w-4 shrink-0 text-cyan-300" />{site.contact.address.join(", ")}</li>
+              {site.contact.address.length > 0 && (
+                <li className="flex items-start gap-3"><Icon name="pin" className="mt-1 h-4 w-4 shrink-0 text-cyan-300" />{site.contact.address.join(", ")}</li>
+              )}
             </ul>
             <a href={site.dgShipping.home} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-white">
               DG Shipping (official) <Icon name="external" className="h-3.5 w-3.5" />

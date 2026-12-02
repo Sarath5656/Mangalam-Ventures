@@ -21,15 +21,12 @@ export const site = {
     phoneDisplay: "+91 87674 52975",
     phoneTel: "+918767452975",
     email: "mangalamventures20@gmail.com",
-    // PLACEHOLDER — replace with the registered office address.
-    address: ["Office address to be confirmed", "City, State, PIN", "India"],
-    addressIsPlaceholder: true,
-    // PLACEHOLDER — confirm working hours.
-    hours: [
-      { days: "Monday – Saturday", time: "10:00 – 19:00 IST" },
-      { days: "Sunday", time: "WhatsApp messages only" },
-    ],
-    hoursArePlaceholder: true,
+    // Office address lines — leave empty to hide the address card.
+    // e.g. ["Office no., Building", "Area, City – PIN", "India"]
+    address: [] as string[],
+    // Business hours — leave empty to hide the hours card.
+    // e.g. [{ days: "Monday – Saturday", time: "10:00 – 19:00 IST" }]
+    hours: [] as { days: string; time: string }[],
     // Paste a Google Maps "Embed a map" iframe src here when available.
     mapEmbedUrl: process.env.NEXT_PUBLIC_MAP_EMBED_URL || "",
   },
@@ -66,13 +63,11 @@ export const site = {
   ],
 
   /**
-   * Statistics. `value: null` = not yet provided by the organisation;
-   * these render as an "add figure" placeholder instead of a made-up number.
+   * Statistics — only confirmed figures. Add more (e.g. years of experience,
+   * seafarers assisted) once the organisation confirms the numbers.
    */
   stats: [
     { value: 9 as number | null, suffix: "", label: "Service areas for seafarers" },
-    { value: null as number | null, suffix: "+", label: "Years of experience" },
-    { value: null as number | null, suffix: "+", label: "Seafarers assisted" },
     { value: 1 as number | null, suffix: "", label: "Point of contact, start to finish" },
   ],
 
