@@ -168,7 +168,8 @@ function ServicePanel({ service, onClose }: { service: Service; onClose: () => v
       lenis?.start();
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
-      prev?.focus();
+      // Return focus without jumping the page back to the card.
+      prev?.focus({ preventScroll: true });
     };
   }, [onClose]);
 

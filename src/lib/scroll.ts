@@ -9,7 +9,12 @@ export const getLenis = () => lenis;
 export function scrollToTarget(target: string | HTMLElement, offset = -72) {
   const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset, duration: 1.4 });
+  // A closing dialog may still have scrolling paused — make sure it's running.
+  document.body.style.overflow = "";
+  if (lenis) {
+    lenis.start();
+    lenis.scrollTo(el, { offset, duration: 1.4, force: true });
+  }
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: "smooth" });
 }
 
