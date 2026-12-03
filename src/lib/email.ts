@@ -76,6 +76,7 @@ export async function sendEnquiryNotification(e: Enquiry, meta: { id?: string; r
     ["Phone", e.phone],
     ["Service", serviceLabel(e.service)],
     ["INDOS number", e.noIndos ? "Not yet issued (customer has no INDOS)" : e.indos],
+    ["Date of birth", new Date(e.dob + "T00:00:00Z").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })],
     ["Subject", e.subject],
     ["Received", new Date(meta.receivedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST"],
     ...(meta.id ? ([["Reference", meta.id.slice(0, 8).toUpperCase()]] as [string, string][]) : []),

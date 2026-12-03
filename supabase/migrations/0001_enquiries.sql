@@ -11,6 +11,7 @@ create table if not exists public.enquiries (
   phone       text not null check (char_length(phone) <= 20),
   service     text not null,
   indos       text check (indos is null or char_length(indos) <= 12),
+  dob         date,
   subject     text not null check (char_length(subject) <= 160),
   message     text not null check (char_length(message) <= 4000),
   status      text not null default 'new' check (status in ('new','in_progress','closed')),

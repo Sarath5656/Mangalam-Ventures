@@ -80,6 +80,7 @@ export async function POST(req: NextRequest) {
     phone: data.phone,
     service: data.service,
     indos: data.noIndos ? null : data.indos,
+    dob: data.dob,
     subject: data.subject,
     message: data.message,
     ip_hash: ipHash,
@@ -102,9 +103,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "Too many submissions. Please try again later." }, { status: 429 });
     }
 
-    const { data: row, error } = await supabase.from("enquiries").insert(record).select("id").single();
-    if (error) {
-      console.error("[enquiry] supabase insert failed:", error.message);
+    let { data: row, error } = await supabase.from("enquiries").insert(record).select("id").single();
+    if (error && /dob/i.test(error.message)) {
+      // The "dob" column hasn't been added in Supabase yet — save the rest so nothing is lost
+      // (the date of birth is still included in the notification email).
+      console.error("[enquiry] dob column missing — run the 0002 migration:", error.message);
+      const withoutDob: Partial<typeof record> = { ...record };
+      delete withoutDob.dob;
+      ({ data: row, error } = await supabase.from("enquiries").insert(withoutDob).select("id").single());
+    }
+    if (error || !row) {
+      console.error("[enquiry] supabase insert failed:", error?.message);
     } else {
       reference = row.id;
       stored = "supabase";

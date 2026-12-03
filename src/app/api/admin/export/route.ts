@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
   }
   const p = req.nextUrl.searchParams;
   const rows = await listEnquiries({ q: p.get("q") ?? "", status: p.get("status") ?? "", service: p.get("service") ?? "" });
-  const cols = ["created_at", "full_name", "email", "phone", "service", "indos", "subject", "message", "status", "notes"] as const;
+  const cols = ["created_at", "full_name", "email", "phone", "service", "indos", "dob", "subject", "message", "status", "notes"] as const;
   const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\r\n");
   return new NextResponse("﻿" + csv, {
     headers: {

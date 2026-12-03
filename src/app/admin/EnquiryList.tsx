@@ -55,6 +55,7 @@ function Detail({ r, service }: { r: EnquiryRow; service: string }) {
     ["WhatsApp", <a key="w" className="text-ocean-600 underline" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${r.phone.replace(/\D/g, "").replace(/^(\d{10})$/, "91$1")}`}>Open chat</a>],
     ["Service", service],
     ["INDOS number", r.indos || "Not issued yet"],
+    ["Date of birth", r.dob ? new Date(r.dob + "T00:00:00Z").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }) : "—"],
     ["Received", fmt(r.created_at)],
     ["Reference", r.id.slice(0, 8).toUpperCase()],
     ["Emails", `${r.email_sent ? "✓" : "✗"} notification · ${r.ack_sent ? "✓" : "✗"} customer acknowledgement`],

@@ -25,6 +25,7 @@ export type EnquiryRow = {
   phone: string;
   service: string;
   indos: string | null;
+  dob: string | null;
   subject: string;
   message: string;
   status: "new" | "in_progress" | "closed";

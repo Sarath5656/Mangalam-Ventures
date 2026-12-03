@@ -40,19 +40,15 @@ export const site = {
   ] as { label: string; href: string; icon: "whatsapp" | "instagram" | "facebook" | "linkedin" }[],
 
   /**
-   * Official DG Shipping destination for certificate verification.
-   * A direct deep link could not be confirmed during development, so the
-   * button opens the official homepage. If you confirm the exact official
-   * verification page, set NEXT_PUBLIC_DGS_VERIFICATION_URL (must be on
-   * dgshipping.gov.in).
+   * Official DG Shipping destinations.
+   * `verification` is DG Shipping's eSamudra INDOS checker, as provided by
+   * Mangalam Ventures. It is served by DG Shipping over plain HTTP on an IP
+   * address, so browsers may label it "Not secure" — that is DG Shipping's
+   * own setup. Update it here if DG Shipping moves the page.
    */
   dgShipping: {
     home: "https://www.dgshipping.gov.in/",
-    verification:
-      process.env.NEXT_PUBLIC_DGS_VERIFICATION_URL &&
-      /^https:\/\/([a-z0-9-]+\.)*dgshipping\.gov\.in\//i.test(process.env.NEXT_PUBLIC_DGS_VERIFICATION_URL)
-        ? process.env.NEXT_PUBLIC_DGS_VERIFICATION_URL
-        : "https://www.dgshipping.gov.in/",
+    verification: "http://220.156.189.33/esamudraUI/jsp/examination/checker/PP_IndosChecker.jsp",
   },
 
   nav: [

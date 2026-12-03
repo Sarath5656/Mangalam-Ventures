@@ -15,11 +15,12 @@ type Fields = {
   service: string;
   indos: string;
   noIndos: boolean;
+  dob: string;
   subject: string;
   message: string;
   website: string; // honeypot
 };
-const empty: Fields = { fullName: "", email: "", phone: "", service: "", indos: "", noIndos: false, subject: "", message: "", website: "" };
+const empty: Fields = { fullName: "", email: "", phone: "", service: "", indos: "", noIndos: false, dob: "", subject: "", message: "", website: "" };
 type Errors = Partial<Record<keyof Fields | "form", string>>;
 type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "success"; reference: string; acknowledged: boolean } | { kind: "error"; message: string };
 
@@ -237,7 +238,7 @@ export function Enquiry() {
                     <Err k="service" />
                   </div>
 
-                  <div className="relative sm:col-span-2">
+                  <div className="relative">
                     <input
                       id="indos"
                       name="indos"
@@ -266,6 +267,28 @@ export function Enquiry() {
                       I don&apos;t have an INDOS number yet
                     </label>
                     <Err k="indos" />
+                  </div>
+
+                  <div className="relative">
+                    <input
+                      id="dob"
+                      name="dob"
+                      type="date"
+                      value={v.dob}
+                      min="1940-01-01"
+                      max={new Date().toISOString().slice(0, 10)}
+                      autoComplete="bday"
+                      onChange={(e) => set("dob", e.target.value)}
+                      onBlur={() => blur("dob")}
+                      className={`${fieldCls("dob")} [color-scheme:dark]`}
+                      required
+                      {...aria("dob")}
+                    />
+                    <label htmlFor="dob" className="pointer-events-none absolute left-4 top-2 text-[11px] font-medium uppercase tracking-wider text-white/45">
+                      Date of Birth<span className="text-cyan-300"> *</span>
+                    </label>
+                    <p className="mt-2 text-sm text-white/45">As per your INDOS / CDC records</p>
+                    <Err k="dob" />
                   </div>
 
                   <div className="relative sm:col-span-2">

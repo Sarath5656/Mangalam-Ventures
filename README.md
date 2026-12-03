@@ -82,7 +82,7 @@ Features: sign-in page with brute-force throttling, 8-hour signed httpOnly sessi
 
 ## DG Shipping verification link
 
-The **Verify Certificate – DG Shipping** button opens the official site `https://www.dgshipping.gov.in/` in a new tab. The official site could not be reached from the development environment, so a deeper verification URL was **not** confirmed and none was invented. If you confirm the exact official verification page, set `NEXT_PUBLIC_DGS_VERIFICATION_URL` (only `dgshipping.gov.in` URLs are accepted). The website never verifies certificates itself.
+The **Verify Certificate – DG Shipping** button opens DG Shipping's official eSamudra INDOS checker (`http://220.156.189.33/esamudraUI/jsp/examination/checker/PP_IndosChecker.jsp`, link provided by Mangalam Ventures) in a new tab. To change it, edit `dgShipping.verification` in `src/content/site.ts`. The footer links to the DG Shipping homepage. The website never verifies certificates itself — the enquiry form collects the INDOS number and date of birth so the team can check the record on the official page.
 
 ## Deploy (Vercel)
 

@@ -13,7 +13,7 @@ export default function Privacy() {
       <p>When you submit the enquiry form we collect the details you provide:</p>
       <ul>
         <li>Full name, email address and phone number</li>
-        <li>Service of interest, INDOS number (if provided), subject and message</li>
+        <li>Service of interest, INDOS number (if provided), date of birth, subject and message</li>
         <li>Submission date and time, a one-way hashed form of your IP address and your browser type (for spam prevention)</li>
       </ul>
       <h2>How we use it</h2>

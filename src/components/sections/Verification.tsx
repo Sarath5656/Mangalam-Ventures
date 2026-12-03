@@ -39,10 +39,10 @@ const tabs = [
 ] as const;
 
 const steps = [
-  "Click “Verify Certificate – DG Shipping” below. The official DG Shipping website opens in a new tab.",
-  "On the official website, open the seafarer / e-Governance services area and choose the certificate or INDOS verification option.",
-  "Enter your details exactly as they appear on your documents (INDOS number, certificate number, date of birth, as requested).",
-  "Review the result shown on the official website. Download or print it from there if needed.",
+  "Click “Verify Certificate – DG Shipping” below. DG Shipping’s official eSamudra INDOS checker opens in a new tab.",
+  "Enter your INDOS number and the other details the page asks for (such as date of birth) exactly as they appear on your documents.",
+  "Review the result shown on the official page. Your INDOS profile lists the certificates and courses on record.",
+  "Download or print the result from the official page if needed — or ask us to help you check and understand it.",
 ];
 
 export function Verification() {
@@ -88,8 +88,9 @@ export function Verification() {
                 ))}
               </ol>
               <p className="mt-5 text-xs leading-relaxed text-white/45">
-                Menu names on the official website may change over time. If you can&apos;t find the verification option, we can
-                guide you.
+                The checker is run by DG Shipping. It may sometimes be slow or unavailable, and some browsers mark it &ldquo;Not
+                secure&rdquo; because DG Shipping serves it without HTTPS. If it doesn&apos;t open, share your INDOS number and date of
+                birth with us and we&apos;ll check it for you.
               </p>
             </article>
           </div>
@@ -159,7 +160,7 @@ export function Verification() {
                 <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.05] p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-medium">Official verification</p>
-                    <p className="text-sm text-white/55">Opens the DG Shipping website in a new tab.</p>
+                    <p className="text-sm text-white/55">Opens DG Shipping&apos;s eSamudra INDOS checker in a new tab.</p>
                   </div>
                   <Magnetic strength={0.25}>
                     <a
@@ -167,7 +168,7 @@ export function Verification() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-cyan-300 px-7 py-4 font-semibold text-navy-950 shadow-[0_0_40px_rgba(103,232,249,.35)] transition hover:bg-white"
-                      aria-label="Verify Certificate – DG Shipping (opens the official DG Shipping website in a new tab)"
+                      aria-label="Verify Certificate – DG Shipping (opens DG Shipping's official eSamudra INDOS checker in a new tab)"
                     >
                       <Icon name="shield" className="h-5 w-5" />
                       Verify Certificate – DG Shipping
