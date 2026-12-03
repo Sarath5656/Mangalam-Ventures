@@ -20,7 +20,7 @@ Without Supabase configured, **development mode** stores enquiries in `.data/enq
 | About | Scroll-scrubbed statement, clip-path image reveal + parallax, animated counters, mission/vision, values |
 | **The Voyage** | Pinned scroll-driven 3D scene: procedural cargo ship sails the ocean, pitches/rolls on the waves, leaves a wake; camera sweeps around it; night → dawn lighting. Chapters: *Your Journey → Our Support → A Brighter Tomorrow* |
 | Services | 9 services from the flyer; 3D tilt cards, shared-element expand into a detail panel, "Enquire" pre-selects the form |
-| How we work | Pinned horizontal scroll with 3D card rotation (swipeable row on mobile) |
+| How we work | Five-step responsive card grid (1 → 2 → 3 columns) with scroll reveals |
 | Certificate Verification | INDOS explainer, step-by-step guide, record-type tabs, **Verify Certificate – DG Shipping** button (new tab), clear official vs consultancy distinction |
 | Enquiry | Validated form, honeypot + timing + rate-limit + optional Turnstile, loading/success/error states |
 | Contact / Footer | Phone/WhatsApp & email cards (address, hours and map appear once added), "Request a Consultation", legal links |

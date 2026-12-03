@@ -416,7 +416,9 @@ function Director({ progressRef, shipRef, centerRef, dawn }: {
     if (portrait) off.multiplyScalar(1.75);
     camera.position.set(x + off.x, Math.max(1.2, off.y), z + off.z);
     // Look further ahead as dawn arrives so the horizon glow comes into frame.
-    look.set(x + 1.5 + dawn.current * 14, (portrait ? -2.2 : 0.9) + dawn.current * 1.2, z);
+    // On portrait screens keep the ship in the upper half, clear of the chapter text.
+    if (portrait) look.set(x + 1.5 + dawn.current * 5, -2.4 - dawn.current * 1.4, z);
+    else look.set(x + 1.5 + dawn.current * 14, 0.9 + dawn.current * 1.2, z);
     camera.lookAt(look);
     const cam = camera as THREE.PerspectiveCamera;
     const fov = portrait ? 58 : 40;

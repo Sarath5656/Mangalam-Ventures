@@ -50,7 +50,7 @@ export function Services() {
       <div className="container-x relative py-24 md:py-36">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32">
+            <div className="lg:sticky lg:top-32 [@media(max-height:820px)]:!static">
               <SectionLabel no="02" tone="light">Services</SectionLabel>
               <h2 id="services-title" data-reveal className="h-section mt-6">
                 Complete support for your <span className="serif-accent text-cyan-200">maritime journey.</span>

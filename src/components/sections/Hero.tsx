@@ -67,7 +67,7 @@ export function Hero() {
     <section
       ref={root}
       id="top"
-      className="grain sticky top-0 h-[100svh] min-h-[640px] overflow-hidden bg-navy-950 text-white"
+      className="grain sticky top-0 h-[100svh] min-h-[540px] overflow-hidden bg-navy-950 text-white"
       aria-labelledby="hero-title"
     >
         {/* Background layers */}
@@ -81,24 +81,24 @@ export function Hero() {
           <div className="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/90" />
         </div>
 
-        <div className="hero-content container-x relative flex h-full flex-col justify-end pb-8 pt-24 sm:pb-14 sm:pt-32">
-          <p className="hero-fade label mb-6 hidden items-center gap-3 text-cyan-200 sm:flex">
+        <div className="hero-content container-x relative flex h-full flex-col justify-end-safe pb-8 pt-24 sm:pb-14 sm:pt-28 [@media(max-height:760px)]:sm:pb-8">
+          <p className="hero-fade label mb-6 hidden items-center gap-3 text-cyan-200 sm:flex [@media(max-height:820px)]:!hidden">
             <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300" />
             {site.descriptor} · Seafarer support
           </p>
 
-          <h1 id="hero-title" className="hero-title max-w-[15ch] font-display text-[clamp(3rem,9.2vw,9.5rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
+          <h1 id="hero-title" className="hero-title max-w-[15ch] font-display text-[clamp(2.4rem,min(9.2vw,13.5svh),9.5rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
             Your Certification,<br className="hidden lg:block" /> <span className="serif-accent text-cyan-200">Our&nbsp;Commitment.</span>
           </h1>
 
-          <div className="hero-line mt-6 h-px w-full bg-white/15 sm:mt-10" />
+          <div className="hero-line mt-6 h-px w-full bg-white/15 sm:mt-8 [@media(max-height:760px)]:sm:mt-5" />
 
-          <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-            <p className="hero-fade max-w-xl text-[15px] leading-relaxed text-white/70 sm:hidden">
+          <div className="mt-6 grid gap-6 sm:mt-7 sm:gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end [@media(max-height:760px)]:sm:mt-5">
+            <p className="hero-fade max-w-xl text-[15px] leading-relaxed text-white/70 sm:hidden [@media(max-height:720px)]:sm:block">
               Genuine, end-to-end support for seafarers with DG Shipping processes — CDC &amp; COC renewal, SID, INDOS, CAS 2.0
               and more.
             </p>
-            <p className="hero-fade hidden max-w-xl text-lg leading-relaxed text-white/70 sm:block">
+            <p className="hero-fade hidden max-w-xl text-lg leading-relaxed text-white/70 sm:block [@media(max-height:720px)]:sm:hidden">
               {site.name} supports seafarers through DG Shipping related processes — CDC &amp; COC renewal, SID, INDOS &amp;
               certificate checks, CAS 2.0, e-learning, DG profile updates and professional seafarer resumes. Genuine
               guidance, start to finish.
@@ -113,7 +113,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero-fade mt-10 hidden items-center justify-between gap-6 text-white/50 sm:flex">
+          <div className="hero-fade mt-8 hidden items-center justify-between gap-6 text-white/50 sm:flex [@media(max-height:860px)]:!hidden">
             <ul className="label hidden gap-6 md:flex">
               {site.tagline.map((t) => (
                 <li key={t}>{t}</li>

@@ -54,7 +54,7 @@ body {
 @layer components {
   .container-x { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12; }
   .label { @apply font-mono text-[11px] uppercase tracking-[0.22em]; }
-  .h-section { @apply font-display text-[clamp(2.4rem,6vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.035em]; }
+  .h-section { @apply font-display text-[clamp(2.2rem,min(6vw,10.5svh),5.6rem)] font-semibold leading-[0.95] tracking-[-0.035em]; }
   .serif-accent { @apply font-serif font-normal italic tracking-[-0.01em]; }
   .admin-input {
     @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-cyan-300 focus:bg-white/10;
