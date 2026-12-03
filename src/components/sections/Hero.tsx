@@ -82,9 +82,9 @@ export function Hero() {
         </div>
 
         <div className="hero-content container-x relative flex h-full flex-col justify-end-safe pb-8 pt-24 sm:pb-14 sm:pt-28 [@media(max-height:760px)]:sm:pb-8">
-          <p className="hero-fade label mb-6 hidden items-center gap-3 text-cyan-200 sm:flex [@media(max-height:820px)]:!hidden">
-            <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300" />
-            {site.descriptor} · Seafarer support
+          <p className="hero-fade label mb-4 flex items-start gap-2.5 text-[10px] leading-relaxed text-cyan-200 sm:mb-6 sm:items-center sm:gap-3 sm:text-[11px] [@media(max-height:760px)]:sm:mb-3">
+            <span className="mt-[0.45em] inline-block h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-cyan-300 sm:mt-0" />
+            <span>{site.descriptor} · Seafarer support</span>
           </p>
 
           <h1 id="hero-title" className="hero-title max-w-[15ch] font-display text-[clamp(2.4rem,min(9.2vw,13.5svh),9.5rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
