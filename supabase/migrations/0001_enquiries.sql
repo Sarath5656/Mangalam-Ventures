@@ -28,3 +28,8 @@ create index if not exists enquiries_ip_hash_idx on public.enquiries (ip_hash, c
 -- nor write. Only the server, using the service-role key, can access the table.
 alter table public.enquiries enable row level security;
 revoke all on public.enquiries from anon, authenticated;
+
+-- Newer Supabase projects don't automatically grant API roles access to new
+-- tables. The server (service_role) needs explicit privileges.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.enquiries to service_role;
