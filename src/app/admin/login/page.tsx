@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LoginForm } from "./LoginForm";
-import { adminConfigured } from "@/lib/session";
+import { adminConfigured, adminConfigIssues } from "@/lib/session";
 import { Logo } from "@/components/ui/Logo";
 import { findAsset } from "@/lib/media";
 
@@ -22,10 +22,19 @@ export default function AdminLoginPage() {
           {adminConfigured() ? (
             <LoginForm />
           ) : (
-            <p className="mt-6 rounded-xl border border-amber-300/30 bg-amber-300/10 p-4 text-sm text-amber-100">
-              Admin access is not configured. Set <code>ADMIN_USERNAME</code>, <code>ADMIN_PASSWORD</code> and{" "}
-              <code>ADMIN_SESSION_SECRET</code> (32+ characters) in your environment variables, then restart the server.
-            </p>
+            <div className="mt-6 rounded-xl border border-amber-300/30 bg-amber-300/10 p-4 text-sm text-amber-100">
+              <p>Admin access is not configured yet. This deployment cannot see:</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 font-mono text-xs">
+                {adminConfigIssues().map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+              <p className="mt-3 text-amber-100/70">
+                Add them in Vercel → Settings → Environment Variables (tick Production), then redeploy.
+                {process.env.VERCEL_ENV ? ` Environment: ${process.env.VERCEL_ENV}.` : ""}
+                {process.env.VERCEL_GIT_COMMIT_SHA ? ` Build: ${process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7)}.` : ""}
+              </p>
+            </div>
           )}
         </div>
       </div>

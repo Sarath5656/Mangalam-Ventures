@@ -16,6 +16,17 @@ const fromB64url = (s: string) => {
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 };
 
+/** Which admin settings are missing — names only, never values. */
+export function adminConfigIssues(): string[] {
+  const issues: string[] = [];
+  if (!process.env.ADMIN_USERNAME?.trim()) issues.push("ADMIN_USERNAME is not set");
+  if (!process.env.ADMIN_PASSWORD) issues.push("ADMIN_PASSWORD is not set");
+  const secretLen = process.env.ADMIN_SESSION_SECRET?.length ?? 0;
+  if (secretLen === 0) issues.push("ADMIN_SESSION_SECRET is not set");
+  else if (secretLen < 32) issues.push(`ADMIN_SESSION_SECRET is too short (${secretLen} characters — needs at least 32)`);
+  return issues;
+}
+
 export const adminConfigured = () =>
   Boolean(process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD && (process.env.ADMIN_SESSION_SECRET?.length ?? 0) >= 32);
 
